@@ -31,14 +31,6 @@ projects:
     short_description: "A Blazingly Fast Minimal Serial Monitor with serial plottter TUI and more"
     description: |-
       ComChan is a blazingly fast minimal serial monitor built in Rust for embedded and hardware developers, featuring a terminal-first workflow with real-time serial plotting, hex dump modes, logging, CSV export, auto port detection, and low-latency serial communication for boards like ESP32, STM32, RP2040, Arduino, and Teensy — designed as a lightweight alternative to bloated GUI serial tools while still providing powerful debugging and telemetry analysis capabilities.
-
-  - name: "aoc-tui"
-    project_link: "https://github.com/craftty-org/aoc-tui"
-    website_link: "https://github.com/craftty-org/aoc-tui"
-    logo: "/images/Vaishnav-Sabari-Girish_aoc.png"
-    short_description: "A TUI interface for Advent of Code"
-    description: |-
-      `aoc-tui` is a terminal UI for Advent of Code. Browse years/days, view the puzzle text with basic HTML styling, download your personal input, edit a solution in your $EDITOR, run it, and submit answers — all from one TUI. Submission and stars require a session Token.
 ---
 
 ## How to support
