@@ -2,7 +2,7 @@
   "maintainerName": "Hariharan Umapathi",
   "maintainerUsername": "hariharanumapathi",
   "feedUrl": "https://programmerlife1.wordpress.com/feed/",
-  "lastFetched": "2026-11-30T02:54:30.857Z",
+  "lastFetched": "2026-12-07T02:48:54.889Z",
   "posts": [
     {
       "slug": "first-of-first",
@@ -144,7 +144,7 @@
       "title": "tholkappiyam discussion",
       "link": "https://programmerlife1.wordpress.com/2024/12/23/tholkappiyam-discussion/",
       "pubDate": "Mon, 23 Dec 2024 17:19:27 +0000",
-      "content": "\n<p class=\"wp-block-paragraph\">Discussion &#8211; Dec 23, 2024<br>Date and Time</p>\n\n\n\n<p class=\"wp-block-paragraph\">Dec 7, 2024 20:30-22:00 IST<br>Members Joined</p>\n\n\n<div class=\"wp-block-syntaxhighlighter-code \"><pre class=\"brush: plain; title: ; notranslate\">\nBoopalan S\nSyed Jafer\nHariharan\n</pre></div>\n\n\n<p class=\"wp-block-paragraph\">Topics discussed</p>\n\n\n\n<h1 class=\"wp-block-heading\">Cosmetics:</h1>\n\n\n\n<p class=\"wp-block-paragraph\">Where to maintain the code base ?</p>\n\n\n\n<h1 class=\"wp-block-heading\">Contribution Related:</h1>\n\n\n\n<p class=\"wp-block-paragraph\">Language to be maintained in the code ? TBD</p>\n\n\n\n<h1 class=\"wp-block-heading\">Codebase:</h1>\n\n\n\n<ol class=\"wp-block-list\">\n<li>First Documentation &#8211; Just The Docs</li>\n</ol>\n\n\n\n<p class=\"wp-block-paragraph\">-&gt; check point =&gt; Jan 20th.</p>\n\n\n\n<ol start=\"2\" class=\"wp-block-list\">\n<li>Code Structure &#8211; TBD</li>\n\n\n\n<li>Parallel Test Cases &#8211; Pytest -&gt; Github Actions [Lint, Test] [Precommit hooks]</li>\n\n\n\n<li>To collect more tc from Satyaraj Sir</li>\n</ol>\n",
+      "content": "\n<p class=\"wp-block-paragraph\">Discussion &#8211; Dec 23, 2024<br>Date and Time</p>\n\n\n\n<p class=\"wp-block-paragraph\">Dec 7, 2024 20:30-22:00 IST<br>Members Joined</p>\n\n\n<div class=\"wp-block-syntaxhighlighter-code \"><pre class=\"brush: plain; notranslate\">\nBoopalan S\nSyed Jafer\nHariharan\n</pre></div>\n\n\n<p class=\"wp-block-paragraph\">Topics discussed</p>\n\n\n\n<h1 class=\"wp-block-heading\">Cosmetics:</h1>\n\n\n\n<p class=\"wp-block-paragraph\">Where to maintain the code base ?</p>\n\n\n\n<h1 class=\"wp-block-heading\">Contribution Related:</h1>\n\n\n\n<p class=\"wp-block-paragraph\">Language to be maintained in the code ? TBD</p>\n\n\n\n<h1 class=\"wp-block-heading\">Codebase:</h1>\n\n\n\n<ol class=\"wp-block-list\">\n<li>First Documentation &#8211; Just The Docs</li>\n</ol>\n\n\n\n<p class=\"wp-block-paragraph\">-&gt; check point =&gt; Jan 20th.</p>\n\n\n\n<ol start=\"2\" class=\"wp-block-list\">\n<li>Code Structure &#8211; TBD</li>\n\n\n\n<li>Parallel Test Cases &#8211; Pytest -&gt; Github Actions [Lint, Test] [Precommit hooks]</li>\n\n\n\n<li>To collect more tc from Satyaraj Sir</li>\n</ol>\n",
       "contentSnippet": "Discussion – Dec 23, 2024Date and Time Dec 7, 2024 20:30-22:00 ISTMembers Joined Topics discussed Cosmetics: Where to maintain the code base ? Contribution Related: Language to be maintained in the code ? TBD Codebase: First Documentation – Just The Docs -> check point => Jan 20th. Code Structure – TBD Parallel Test Cases – […]",
       "tags": [
         "Uncategorized"

@@ -2,8 +2,18 @@
   "maintainerName": "Yaksh Bariya",
   "maintainerUsername": "thunder-coding",
   "feedUrl": "https://thunders.website/index.xml",
-  "lastFetched": "2026-11-30T02:54:30.968Z",
+  "lastFetched": "2026-12-07T02:48:55.472Z",
   "posts": [
+    {
+      "slug": "2026-12-03-alternative-rsa4096-key",
+      "guid": "https://thunders.website/posts/2026-12-03-alternative-rsa4096-key/",
+      "title": "Alternative RSA 4096 key in light of recent NSA Advisory on PQ encryption",
+      "link": "https://thunders.website/posts/2026-12-03-alternative-rsa4096-key/",
+      "pubDate": "Thu, 03 Dec 2026 15:30:00 +0530",
+      "content": "NSA just recently published a circular titled &#34;Immediate Actions to Push Toward Post-Quantum&#34;. Although there is no public information about what&#39;s happening and the extent of the problem. I&#39;m providing with an alternative RSA 4096 PGP key in case things go south",
+      "contentSnippet": "NSA just recently published a circular titled \"Immediate Actions to Push Toward Post-Quantum\". Although there is no public information about what's happening and the extent of the problem. I'm providing with an alternative RSA 4096 PGP key in case things go south",
+      "tags": []
+    },
     {
       "slug": "2026-01-10-docker-on-tmpfs",
       "guid": "https://thunders.website/posts/2026-01-10-docker-on-tmpfs/",
@@ -110,7 +120,7 @@
       "title": "Sponsor Me",
       "link": "https://thunders.website/sponsor/",
       "pubDate": "Mon, 01 Jan 0001 00:00:00 +0000",
-      "content": "<h2 id=\"open-source-work-by-me\">Open Source work by me</h2>\n<p>Mostly I contribute to the <a href=\"https://termux.org\">Termux project</a> both as a contributor and a maintainer reviewing PRs. For Termux, I maintain <a href=\"https://nodejs.org\">Node.js</a> and also help in updating critical libraries to which a lot of packages make use of.</p>\n<h2 id=\"ways-to-sponsor\">Ways to sponsor</h2>\n<h3 id=\"github-sponsors\">GitHub Sponsors</h3>\n<p>I accept sponsors using GitHub Sponsors. You can pay by visiting my <a href=\"https://github.com/sponsors/thunder-coding\">sponsors profile on GitHub</a></p>\n<h3 id=\"cryptocurrencies\">Cryptocurrencies</h3>\n\n\n  <blockquote class=\"alert alert-type-none\">\n    <p>Note that these addresses are static. In case you want private addresses for payment mail me at <a href=\"mailto:yakshbari4@gmail.com\">yakshbari4@gmail.com</a></p>",
+      "content": "<h2 id=\"open-source-work-by-me\">Open Source work by me</h2>\n<p>Mostly I contribute to the <a href=\"https://termux.org\">Termux project</a> both as a contributor and a maintainer reviewing PRs. For Termux, I maintain <a href=\"https://nodejs.org\">Node.js</a> and also help in updating critical libraries to which a lot of packages make use of.</p>\n<h2 id=\"ways-to-sponsor\">Ways to sponsor</h2>\n<h3 id=\"github-sponsors\">GitHub Sponsors</h3>\n<p>I accept sponsors using GitHub Sponsors. You can pay by visiting my <a href=\"https://github.com/sponsors/thunder-coding\">sponsors profile on GitHub</a></p>\n<h3 id=\"cryptocurrencies\">Cryptocurrencies</h3>\n\n\n  <blockquote class=\"alert alert-type-none\">\n    <p>Note that these addresses are static. In case you want private addresses for payment mail me at <a href=\"mailto:yakshbari4@gmail.com\">yakshbari4@gmail.com</a></p>\n\n  </blockquote>",
       "contentSnippet": "Open Source work by me\nMostly I contribute to the Termux project both as a contributor and a maintainer reviewing PRs. For Termux, I maintain Node.js and also help in updating critical libraries to which a lot of packages make use of.\nWays to sponsor\nGitHub Sponsors\nI accept sponsors using GitHub Sponsors. You can pay by visiting my sponsors profile on GitHub\nCryptocurrencies\nNote that these addresses are static. In case you want private addresses for payment mail me at yakshbari4@gmail.com",
       "tags": []
     }
