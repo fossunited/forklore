@@ -59,11 +59,152 @@
   // match. No index fetch, no client-side card rendering.
   // ==========================================================================
 
+  // Themed replacement for the native sort <select>. The hidden <select> stays
+  // the source of truth so list filtering/sorting needs no changes, and it also
+  // acts as the no-JS fallback. Native mobile picker sheets cannot be styled,
+  // so the open menu is an accessible ARIA listbox instead.
+  function setupSortDropdown(select) {
+    const wrapper = select.closest("[data-sort-dropdown]");
+    if (!wrapper) return;
+
+    const options = [...select.options].map((option) => ({
+      value: option.value,
+      label: option.textContent.trim(),
+    }));
+    const label = select.getAttribute("aria-label") || "Sort";
+
+    const trigger = document.createElement("button");
+    trigger.type = "button";
+    trigger.className = "sort-trigger";
+    trigger.setAttribute("aria-haspopup", "listbox");
+    trigger.setAttribute("aria-expanded", "false");
+    trigger.setAttribute("aria-label", label);
+
+    const triggerLabel = document.createElement("span");
+    triggerLabel.className = "sort-trigger-label";
+    trigger.appendChild(triggerLabel);
+
+    const chevron = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+    chevron.setAttribute("class", "sort-chevron");
+    chevron.setAttribute("viewBox", "0 0 24 24");
+    chevron.setAttribute("width", "16");
+    chevron.setAttribute("height", "16");
+    chevron.setAttribute("fill", "none");
+    chevron.setAttribute("stroke", "currentColor");
+    chevron.setAttribute("stroke-width", "2");
+    chevron.setAttribute("aria-hidden", "true");
+    const chevronPath = document.createElementNS("http://www.w3.org/2000/svg", "path");
+    chevronPath.setAttribute("d", "m6 9 6 6 6-6");
+    chevron.appendChild(chevronPath);
+    trigger.appendChild(chevron);
+
+    const menu = document.createElement("ul");
+    menu.className = "sort-menu";
+    menu.setAttribute("role", "listbox");
+    menu.setAttribute("aria-label", label);
+    menu.hidden = true;
+    trigger.setAttribute("aria-controls", "sort-menu");
+    menu.id = "sort-menu";
+
+    const items = options.map(({ value, label: text }, index) => {
+      const item = document.createElement("li");
+      item.className = "sort-option";
+      item.setAttribute("role", "option");
+      item.setAttribute("aria-selected", "false");
+      item.dataset.value = value;
+      item.id = `sort-option-${index}`;
+      item.tabIndex = -1;
+      item.textContent = text;
+      menu.appendChild(item);
+      return item;
+    });
+
+    let isOpen = false;
+
+    function selectedItem() {
+      return items.find((item) => item.dataset.value === select.value) || items[0];
+    }
+
+    function sync() {
+      const current = selectedItem();
+      triggerLabel.textContent = current ? current.textContent : "";
+      trigger.setAttribute("aria-label", `${label}: ${current ? current.textContent : ""}`);
+      items.forEach((item) => {
+        const selected = item === current;
+        item.setAttribute("aria-selected", String(selected));
+        item.classList.toggle("is-selected", selected);
+      });
+    }
+
+    function open(focusItem = selectedItem()) {
+      if (isOpen) return;
+      isOpen = true;
+      menu.hidden = false;
+      trigger.setAttribute("aria-expanded", "true");
+      focusItem?.focus();
+    }
+
+    function close(returnFocus = false) {
+      if (!isOpen) return;
+      isOpen = false;
+      menu.hidden = true;
+      trigger.setAttribute("aria-expanded", "false");
+      if (returnFocus) trigger.focus();
+    }
+
+    function choose(item) {
+      if (!item) return;
+      select.value = item.dataset.value;
+      sync();
+      close(true);
+      select.dispatchEvent(new Event("change", { bubbles: true }));
+    }
+
+    function moveFocus(item, delta) {
+      if (!items.length) return;
+      const index = items.indexOf(item);
+      items[(index + delta + items.length) % items.length].focus();
+    }
+
+    trigger.addEventListener("click", () => {
+      if (isOpen) close();
+      else open();
+    });
+
+    trigger.addEventListener("keydown", (event) => {
+      if (event.key === "ArrowDown" || event.key === "ArrowUp") {
+        event.preventDefault();
+        open(event.key === "ArrowUp" ? items[items.length - 1] : selectedItem());
+      } else if (event.key === "Home" || event.key === "End") {
+        event.preventDefault();
+        open(event.key === "Home" ? items[0] : items[items.length - 1]);
+      }
+    });
+
+    menu.addEventListener("click", (event) => {
+      const item = event.target instanceof Element ? event.target.closest(".sort-option") : null;
+      if (item) choose(item);
+    });
+
+    document.addEventListener("pointerdown", (event) => {
+      if (isOpen && !wrapper.contains(event.target)) close();
+    });
+
+    wrapper.addEventListener("focusout", (event) => {
+      if (isOpen && !wrapper.contains(event.relatedTarget)) close();
+    });
+
+    select.hidden = true;
+    wrapper.append(trigger, menu);
+    sync();
+  }
+
   function setupList(opts) {
     const grid = document.querySelector(opts.grid);
     if (!grid) return;
     const search = opts.search ? document.querySelector(opts.search) : null;
     const sortSelect = opts.sort ? document.querySelector(opts.sort) : null;
+    if (sortSelect) setupSortDropdown(sortSelect);
     const moreButton = opts.more ? document.querySelector(opts.more) : null;
     const status = opts.status ? document.querySelector(opts.status) : null;
     const step = opts.page || 12;
