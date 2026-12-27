@@ -718,5 +718,13 @@
   "https://soochi.fyi/favicon.svg": {
     "hash": "7b8f2027f4b5c6663c98bc904b24f2000614af10d6bade024be450dcfaa89266",
     "filename": "bebhuvan_soochi.svg"
+  },
+  "https://avatars.githubusercontent.com/u/40296389?v=4": {
+    "hash": "166ff4ea2faa164208e34e25127cfab6a4627b62ab465626617d7a2e8a1099a2",
+    "filename": "danascape_photo.jpg"
+  },
+  "https://pvot-oss.github.io/assets/icons/veya.svg": {
+    "hash": "157287b0cb60c2ad082d252a7aed218c7dd4e7cf8b41f30b5b4f7056c466e26e",
+    "filename": "danascape_veya.svg"
   }
 }
