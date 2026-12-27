@@ -37,12 +37,14 @@ permalink: /
       <input data-search-input type="search" placeholder="Search" autocomplete="off" aria-label="Search maintainers">
       <kbd data-shortcut-label>ctrl+k</kbd>
     </label>
-    <select data-sort-select aria-label="Sort maintainers">
-      <option value="a-z">A → Z</option>
-      <option value="z-a">Z → A</option>
-      <option value="newest" selected>Newest</option>
-      <option value="oldest">Oldest</option>
-    </select>
+    <div class="sort-dropdown" data-sort-dropdown>
+      <select data-sort-select aria-label="Sort maintainers">
+        <option value="a-z">A → Z</option>
+        <option value="z-a">Z → A</option>
+        <option value="newest" selected>Newest</option>
+        <option value="oldest">Oldest</option>
+      </select>
+    </div>
   </div>
   <div class="control-actions">
     <button class="button subtle" type="button" data-surprise>Surprise Me</button>

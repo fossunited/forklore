@@ -131,8 +131,9 @@
     gap: 0.75rem;
   }
 
-  /* Row 1: search (70%) beside the sort dropdown (30%) */
+  /* Row 1: sort dropdown (left, 20%) beside search (right, 80%) */
   .search-sort {
+    flex-direction: row-reverse;
     flex-wrap: nowrap;
     gap: 0.5rem;
     width: 100%;
@@ -146,10 +147,26 @@
     max-width: none;
   }
 
-  .search-sort select {
+  .search-sort select,
+  .search-sort .sort-dropdown {
     flex: 2 1 0;
     width: auto;
     min-width: 0;
+  }
+
+  .search-sort .sort-trigger {
+    justify-content: center;
+    gap: 0.5rem;
+    padding-inline: 0.5rem;
+  }
+
+  .search-sort .sort-trigger-label {
+    display: none;
+  }
+
+  .search-sort .sort-menu {
+    left: 0;
+    transform: none;
   }
 
   /* Row 2: action buttons sized to content, left-aligned */
