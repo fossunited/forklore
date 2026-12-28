@@ -125,6 +125,59 @@
   color: var(--text);
   font: inherit;
   font-size: 0.875rem;
+  cursor: pointer;
+}
+
+/* Brand the open option list where the platform renders it with CSS (Chromium
+   and Firefox on Windows/Linux). macOS and mobile use the native menu and
+   ignore this, falling back to the color-scheme palette. */
+.search-sort select option {
+  background: var(--bg);
+  color: var(--text);
+}
+
+/* Fully theme the dropdown via the customizable select API (Chrome/Edge 135+,
+   Safari 27+). Browsers without it (Firefox today) keep the native control and
+   the color-scheme popup above. Note: a base-select control does not open the
+   native mobile picker, so on mobile this styled popup is used instead. */
+@supports (appearance: base-select) {
+  .search-sort select,
+  .search-sort select::picker(select) {
+    appearance: base-select;
+  }
+
+  .search-sort select::picker(select) {
+    background: var(--bg);
+    border: 1px solid var(--line);
+    border-radius: 0.375rem;
+    padding: 0.25rem;
+    margin-block-start: 0.25rem;
+  }
+
+  .search-sort select::picker-icon {
+    color: var(--text);
+    transition: rotate 0.2s ease;
+  }
+
+  .search-sort select:open::picker-icon {
+    rotate: 180deg;
+  }
+
+  .search-sort select option {
+    border-radius: 0.25rem;
+    padding: 0.4rem 0.6rem;
+  }
+
+  .search-sort select option:hover,
+  .search-sort select option:focus,
+  .search-sort select option:checked {
+    background: var(--button-bg);
+    color: var(--button-text);
+  }
+
+  .search-sort select option::checkmark {
+    display: none;
+  }
 }
 
 .directory-controls .button {
