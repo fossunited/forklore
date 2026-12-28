@@ -14,6 +14,9 @@
 }
 
 :root {
+  /* Render native controls (the <select> popup, form widgets) in the active
+     theme. The theme is toggled by a class, so light overrides this below. */
+  color-scheme: dark;
   --primary-dark: #18222a;
   --primary-light: #fafafa;
   --secondary-dark: #cff2da;
@@ -32,6 +35,7 @@
 }
 
 .light-mode {
+  color-scheme: light;
   --bg: var(--primary-light);
   --text: var(--secondary-light);
   --panel: var(--tertiary-light);
